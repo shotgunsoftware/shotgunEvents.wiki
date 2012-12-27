@@ -29,7 +29,7 @@ If multiple callbacks need to share state many options may be used.
 - An imported module that holds the state information. Ick, but a bit better
   than simple globals.
 - A mutable passed in the `args` argument when calling
-  [`Registrar.registerCallback`](API#registerCallback). A state object of your design or something
+  [`Registrar.registerCallback`](API#wiki-registerCallback). A state object of your design or something
   as simple as a dict. Preferred.
 - Implement callbacks as `__call__` on object instances and provide some shared
   state object at callback object initialization. Most powerful, most convoluted

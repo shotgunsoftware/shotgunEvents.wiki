@@ -8,20 +8,20 @@ event processing entry points in the plugin.
 
 #### registerCallbacks(reg)
 
-* reg: The [`Registrar`](#Registrar) you will interact with to tell the framework which functions to call.
+* reg: The [`Registrar`](#wiki-Registrar) you will interact with to tell the framework which functions to call.
 
 
 <a id="Registrar"></a>
 ## Registrar
 
-The Registrar is the object used to tell the framework how to interact with a plugin. It is passed to the [`registerCallbacks`](#registerCallbacks) function.
+The Registrar is the object used to tell the framework how to interact with a plugin. It is passed to the [`registerCallbacks`](#wiki-registerCallbacks) function.
 
 ### Attributes
 
 <a id="logger"></a>
 #### logger
 
-See [`getLogger`](#getLogger).
+See [`getLogger`](#wiki-getLogger).
 
 ### Methods
 
@@ -30,7 +30,7 @@ See [`getLogger`](#getLogger).
 
 Get the python Logger object used to log messages from within the plugin.
 
-You can access this through the [`logger`](#logger) property as well.
+You can access this through the [`logger`](#wiki-logger) property as well.
 
 #### setEmails(*emails)
 
@@ -68,7 +68,7 @@ Register a callback into the engine for this plugin.
 
 * `sgScriptName`: The name of the script taken from the Shotgun scripts page.
 * `sgScriptKey`: The application key for the script taken from a Shotgun script page.
-* `callback`: A function or an object with a `__call__` method. See [`exampleCallback`](#exampleCallback).
+* `callback`: A function or an object with a `__call__` method. See [`exampleCallback`](#wiki-exampleCallback).
 * `matchEvents`: A filter of events you want to have passed to your callback.
 * `args`: Any object you want the framework to pass back into your callback.
 
@@ -122,14 +122,14 @@ matchEvents = {
 The `args` argument will not be used by the event framework itself but
 will simply be passed back to your callback without any modification.
 
-**Note:** The point of the `args` argument is for you to be able to process time consuming stuff in the [`registerCallbacks`](#registerCallbacks) function and have it passed back to you at event processing time.
+**Note:** The point of the `args` argument is for you to be able to process time consuming stuff in the [`registerCallbacks`](#wiki-registerCallbacks) function and have it passed back to you at event processing time.
 
 Another use of the `args` argument could be to pass in a common mutable, a `dict` for example, to multiple callbacks to have them share data.
 
 <a id="Callback"></a>
 ## Callback
 
-Any plugin entry point registered by [`Registrar.registerCallback`](#registerCallback) is generally a global level function that looks like this:
+Any plugin entry point registered by [`Registrar.registerCallback`](#wiki-registerCallback) is generally a global level function that looks like this:
 
 <a id="exampleCallback"></a>
 #### exampleCallback(sg, logger, event, args)

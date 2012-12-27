@@ -36,13 +36,13 @@ def registerCallbacks(reg):
 This function will be used to tell the event processing system which functions
 to call to process events.
 
-This function should take one argument which is a [`Registrar`](API#Registrar) object.
+This function should take one argument which is a [`Registrar`](API#wiki-Registrar) object.
 
-The [`Registrar`](API#Registrar) has one critically important method:
-[`Registrar.registerCallback`](API#registerCallback).
+The [`Registrar`](API#wiki-Registrar) has one critically important method:
+[`Registrar.registerCallback`](API#wiki-registerCallback).
 
 For each of your functions that should process Shotgun events, call
-[`Registrar.registerCallback`](API#registerCallback) once with the appropriate arguments.
+[`Registrar.registerCallback`](API#wiki-registerCallback) once with the appropriate arguments.
 
 You can register as many functions as you wish and not all functions in the file
 need to be registered as event processing callbacks.
@@ -57,7 +57,7 @@ A callback that will be registered with the system must take four arguments:
 - A Python Logger object that should be used for reporting. Error and Critical
   messages will be sent via email to any configured user.
 - The Shotgun event to be processed.
-- The `args` value passed in at callback registration time. (See [`Registrar.registerCallback`](API#registerCallback))
+- The `args` value passed in at callback registration time. (See [`Registrar.registerCallback`](API#wiki-registerCallback))
 
 **Warning:** You can do whatever you want in a plugin but if any exception raises back to the framework. The plugin within which the offending callback lives (and all contained callbacks) will be deactivated until the file on disk is changed (read: fixed).
 
