@@ -62,7 +62,7 @@ reg.setEmails('user1@domain.com', 'user2@domain.com')
 ```
 
 <a id="registerCallback"></a>
-#### registerCallback(sgScriptName, sgScriptKey, callback, matchEvents=None, args=None)
+#### registerCallback(sgScriptName, sgScriptKey, callback, matchEvents=None, args=None, stopOnError=True)
 
 Register a callback into the engine for this plugin.
 
