@@ -71,6 +71,7 @@ Register a callback into the engine for this plugin.
 * `callback`: A function or an object with a `__call__` method. See [`exampleCallback`](#wiki-exampleCallback).
 * `matchEvents`: A filter of events you want to have passed to your callback.
 * `args`: Any object you want the framework to pass back into your callback.
+* `stopOnError`: Boolean, should an exception in this callback halt processing of events by all callbacks in this plugin. Default is `True`.
 
 The `sgScriptName` is used to identify the plugin to Shotgun. Any name can be shared across any number of callbacks or be unique for a single callback.
 
@@ -123,6 +124,14 @@ The `args` argument will not be used by the event framework itself but
 will simply be passed back to your callback without any modification.
 
 **Note:** The point of the `args` argument is for you to be able to process time consuming stuff in the [`registerCallbacks`](#wiki-registerCallbacks) function and have it passed back to you at event processing time.
+
+The `stopOnError` argument tells the system if an exception in this callback can
+cause event processing to stop for all callbacks in the plugin. By default this
+is `True` but can be switched to `False`. You will still get mail notifications
+of errors should there be any but processing of events will not stop. Being a per
+callback setting you can have some critical callbacks for whom this is `True` but
+others for whom this is `False`.
+
 
 Another use of the `args` argument could be to pass in a common mutable, a `dict` for example, to multiple callbacks to have them share data.
 
