@@ -115,6 +115,8 @@ login to your Shotgun server in your web browser and change some values or creat
 something. You should see log statements printed out to your terminal window 
 corresponding to the type of event you generated with your changes. 
 
+NOTE: there are variables in the logArgs.py file that need to be filled in with appropriate values. '$DEMO_SCRIPT_NAMES$' and '$DEMO_API_KEY$' must be edited to contain the same values that were used in the shotgunEventDaemon.conf file in order for the logging to function correctly.
+
 If you don't see anything logged to the logfile, check your log-related settings 
 in shotgunEventDaemon.conf to ensure that the ``logging`` value is set to log 
 INFO level messages
