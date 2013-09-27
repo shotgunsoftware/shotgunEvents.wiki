@@ -31,7 +31,8 @@
     * [Callback](wiki/API#wiki-Callback)
 * [Technical Details](wiki/Technical_Overview)
     * [Plugin processing order](wiki/Technical_Overview#wiki-Plugin_Processing_Order)
-    * [Sharing state](wiki/Technical_Overview#wiki-Plugin_Processing_Order)
+    * [Sharing state](wiki/Technical_Overview#wiki-Sharing_State)
+    * [Error messages](wiki/Technical_Overview#wiki-Error_Messages)
 
 
 ## Known Issues
