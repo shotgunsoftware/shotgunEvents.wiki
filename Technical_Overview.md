@@ -39,6 +39,8 @@ If multiple callbacks need to share state many options may be used.
 <a id="Error_Messages"></a>
 ## Error Messages
 
+Here is a brief overview of some error and warning message that you may see appear in your logs depending on your configured logging level.
+
 ### Timeout elapsed on backlog event id
 
 Each event that occurs in Shotgun (field update, entity creation, entity retirement, etc) has a unique id number to its event log entry. Sometimes there are gaps in the id number sequence. These gaps can occur for many reasons, one of them being a large database transaction that has yet to complete.
