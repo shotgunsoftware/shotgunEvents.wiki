@@ -25,6 +25,7 @@
     * [registerCallbacks function](wiki/Plugins#wiki-registerCallbacks_function)
     * [Callbacks](wiki/Plugins#wiki-Callbacks)
     * [Logging](wiki/Plugins#wiki-Logging)
+    * [Building Robust Plugins](wiki/Plugins#wiki-Robust)
 * [API](wiki/API)
     * [registerCallbacks](wiki/API#wiki-registerCallbacks)
     * [Registrar](wiki/API#wiki-Registrar)
