@@ -96,7 +96,7 @@ If a plugin needs network resources (be that Shotgun or some other resource) it 
 
 The Shotgun Python API does already do some level of retrying on network issues but should you hit a Shotgun maintenance window that can run a few minutes, or be unlucky enough to hit a network blip, that might not be enough.
 
-https://github.com/shotgunsoftware/python-api/blob/master/shotgun_api3/shotgun.py#L1511
+https://github.com/shotgunsoftware/python-api/blob/master/shotgun_api3/shotgun.py#L1554
 
 Depending on what your plugin does, you can also register it to just keep trucking should it encounter issues while processing events. Look at the stopOnError argument of the registerCallback function:
 
