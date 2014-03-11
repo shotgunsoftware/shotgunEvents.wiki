@@ -84,3 +84,22 @@ def exampleCallback(sg, logger, event, args):
 
 If the event framework is running as a daemon this will be logged to a file
 otherwise it will be logged to stdout.
+
+<a id="Robust"></a>
+##Building Robust plugins
+
+The daemon runs queries against Shotgun but has built in functionality to retry find() commands should they fail, giving the daemon itself a certain degree of robustness.
+
+https://github.com/shotgunsoftware/shotgunEvents/blob/master/src/shotgunEventDaemon.py#L456
+
+If a plugin needs network resources (be that Shotgun or some other resource) it needs to provide it's own retry mechanisms / robustness. In the case of Shotgun access you could riff off what's in the daemon and make a helper function or class that could provide that functionality to your plugins.
+
+The Shotgun Python API does already do some level of retrying on network issues but should you hit a Shotgun maintenance window that can run a few minutes, or be unlucky enough to hit a network blip, that might not be enough.
+
+https://github.com/shotgunsoftware/python-api/blob/master/shotgun_api3/shotgun.py#L1511
+
+Depending on what your plugin does, you can also register it to just keep trucking should it encounter issues while processing events. Look at the stopOnError argument of the registerCallback function:
+
+https://github.com/shotgunsoftware/shotgunEvents/wiki/API#wiki-registerCallback
+
+Note: the plugin won't stop but any failed attempts won't be retried.
