@@ -147,3 +147,5 @@ Starting and stopping the service can be achieved through the normal service man
 > C:\Python27_32\python.exe shotgunEventDaemon.py start
 > C:\Python27_32\python.exe shotgunEventDaemon.py stop
 ```
+
+In most cases you will need to be sure you are running each of the commands listed as your system's administrative user. You can do so by right clicking the cmd application and choosing "Run as Administrator".
