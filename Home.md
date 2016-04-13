@@ -31,6 +31,7 @@
     * [Registrar](wiki/API#wiki-Registrar)
     * [Callback](wiki/API#wiki-Callback)
 * [Technical Details](wiki/Technical_Overview)
+    * [Event Types](wiki/Technical_Overview#Event_Types)
     * [Plugin processing order](wiki/Technical_Overview#wiki-Plugin_Processing_Order)
     * [Sharing state](wiki/Technical_Overview#wiki-Sharing_State)
     * [Error messages](wiki/Technical_Overview#wiki-Error_Messages)
