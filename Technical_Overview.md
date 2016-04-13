@@ -18,7 +18,6 @@ Some notable departures from this pattern are used for events that aren't relate
     CRS_PlaylistShare_Revoke 
     Shotgun_Attachment_View
     Shotgun_Big_Query
-    Shotgun_DisplayColumn_Delete
     Shotgun_NotesApp_Summary_Email
     Shotgun_User_FailedLogin
     Shotgun_User_Login
