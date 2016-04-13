@@ -23,8 +23,11 @@ Some notable departures from this pattern are used for events that aren't relate
     Shotgun_User_FailedLogin
     Shotgun_User_Login
     Shotgun_User_Logout
-    Toolkit_Desktop_AppLaunch
+    Toolkit_App_Startup
     Toolkit_Desktop_ProjectLaunch
+    Toolkit_Desktop_AppLaunch
+    Toolkit_Folders_Create
+    Toolkit_Folders_Delete    
 
 This list is not exhaustive but is a pretty primer. If you wish to know more about the activity and event types on your Shotgun site, please consult a page of EventLogEntries which you can filter and search through like any other grid page of any other entity type.
 
