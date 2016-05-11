@@ -14,19 +14,19 @@ If a plugin generates an error, it will not cause the daemon to crash. The plugi
 will be disabled until it is updated again (hopefully fixed). Any other plugins
 will continue to run and events will continue to be processed. The daemon will
 keep track of the last event id that the broken plugin processed successfully.
-When it it updated (and fixed hopefully), the daemon will reload it and attempt
+When it is updated (and fixed, hopefully), the daemon will reload it and attempt
 to process events starting from where that plugin left off. Assuming all is well
 again, the daemon will catch the plugin up to the current event and then continue
 to process events with all plugins as normal.
   
-A Shotgun event processing plugin has two main parts. A callback registration
+A Shotgun event processing plugin has two main parts: a callback registration
 function and any number of callbacks.
 
 <a id="registerCallbacks_function"></a>
 ## registerCallbacks function
 
 To be loaded by the framework, your plugin should at least implement the
-following function
+following function:
 
 ```python
 def registerCallbacks(reg):
@@ -59,7 +59,7 @@ A callback that will be registered with the system must take four arguments:
 - The Shotgun event to be processed.
 - The `args` value passed in at callback registration time. (See [`Registrar.registerCallback`](API#wiki-registerCallback))
 
-**Warning:** You can do whatever you want in a plugin but if any exception raises back to the framework. The plugin within which the offending callback lives (and all contained callbacks) will be deactivated until the file on disk is changed (read: fixed).
+**Warning:** You can do whatever you want in a plugin but if any exception raises back to the framework, the plugin within which the offending callback lives (and all contained callbacks) will be deactivated until the file on disk is changed (read: fixed).
 
 <a id="Logging"></a>
 ## Logging
@@ -92,7 +92,7 @@ The daemon runs queries against Shotgun but has built in functionality to retry 
 
 https://github.com/shotgunsoftware/shotgunEvents/blob/master/src/shotgunEventDaemon.py#L456
 
-If a plugin needs network resources (be that Shotgun or some other resource) it needs to provide it's own retry mechanisms / robustness. In the case of Shotgun access you could riff off what's in the daemon and make a helper function or class that could provide that functionality to your plugins.
+If a plugin needs network resources (be that Shotgun or some other resource), it needs to provide its own retry mechanisms / robustness. In the case of Shotgun access you could riff off what's in the daemon and make a helper function or class that could provide that functionality to your plugins.
 
 The Shotgun Python API does already do some level of retrying on network issues but should you hit a Shotgun maintenance window that can run a few minutes, or be unlucky enough to hit a network blip, that might not be enough.
 
