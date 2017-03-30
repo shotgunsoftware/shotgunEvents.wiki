@@ -120,6 +120,14 @@ matchEvents = {
 }
 ```
 
+When matching against non field specific event types such as "_New" or "_Retirement", you don't provide a list, instead you pass `None` as the value.
+
+```python
+matchEvents = {
+    'Shotgun_Version_New': None
+}
+```
+
 The `args` argument will not be used by the event framework itself but
 will simply be passed back to your callback without any modification.
 
