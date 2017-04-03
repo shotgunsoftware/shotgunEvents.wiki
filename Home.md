@@ -34,7 +34,7 @@
     * [Event Types](wiki/Technical_Overview#event-types)
     * [Plugin processing order](wiki/Technical_Overview#wiki-Plugin_Processing_Order)
     * [Sharing state](wiki/Technical_Overview#wiki-Sharing_State)
-    * [Error messages](wiki/Technical_Overview#wiki-Error_Messages)
+    * [Event Backlogs](wiki/Technical_Overview#event-backlogs)
 
 
 ## Known Issues
