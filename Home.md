@@ -35,6 +35,7 @@
     * [Plugin processing order](wiki/Technical_Overview#wiki-Plugin_Processing_Order)
     * [Sharing state](wiki/Technical_Overview#wiki-Sharing_State)
     * [Event Backlogs](wiki/Technical_Overview#event-backlogs)
+* [Example Plugins](wiki/Example-Plugins)
 
 
 ## Known Issues
