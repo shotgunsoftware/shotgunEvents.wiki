@@ -36,6 +36,9 @@
     * [Sharing state](wiki/Technical_Overview#wiki-Sharing_State)
     * [Event Backlogs](wiki/Technical_Overview#event-backlogs)
 * [Example Plugins](wiki/Example-Plugins)
+    * [Plugin Template](wiki/Example-Plugins#1-code-template)
+    * [Plugin Example 1: New Entities](wiki/Example-Plugins#2-note-subject-renaming)
+    * [Plugin Example 2: Create Notes for Retired Entities](wiki/Example-Plugins#2-field-deletion-warning)
 
 
 ## Known Issues
