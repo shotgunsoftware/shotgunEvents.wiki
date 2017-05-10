@@ -5,43 +5,43 @@ First, here's a template upon which all SG event code should be written
 ## 1. Code Template
 ### Copy / Paste this to get started on new plugins
 
-	"""
-	Necessary Documentation of the code
+    """
+    Necessary Documentation of the code
 
-	Author: You
-	Template Author: Andrew Britton
-	"""
+    Author: You
+    Template Author: Andrew Britton
+    """
 
-	def registerCallbacks(reg):
-		# This takes the form of:
-		#    matchEvents = {'Shotgun_Entity_EventType': ['list', 'of', 'field', 'names', 'you', 'need', 'sg_custom_field']}
-		# the 'id' is always returned, in addition to any fields specifically requested by your callback
-		matchEvents = {
-			'Shotgun_Task_Change': ['content']
-		}
+    def registerCallbacks(reg):
+        # This takes the form of:
+        #    matchEvents = {'Shotgun_Entity_EventType': ['list', 'of', 'field', 'names', 'you', 'need', 'sg_custom_field']}
+        # the 'id' is always returned, in addition to any fields specifically requested by your callback
+        matchEvents = {
+            'Shotgun_Task_Change': ['content']
+        }
 
-		# script_name and script_key are defined by you whenever you create a SG script
-		# the entry_function_call refers to the function that performs the work of the event plugin
-		reg.registerCallback('script_name', 'script_key', entry_function_call, matchEvents, None)
-		
-		
-	# This gives you
-	#    shotgun handle = sg	
-	#    a logger object... please use this instead of python print, especially if you respect your time and your fellow developers
-	#    an event object... this is the metadata that describes what's happening with the particular event.
-	#        some very good information comes from the event['meta'] object, below is the example event['meta'] data from the subject renamer plugin
-	#              {
-	#                "type": "attribute_change",
-	#                "attribute_name": "subject",
-	#                "entity_type": "Note",
-	#                "entity_id": 2,
-	#                "field_data_type": "text",
-	#                "old_value": "My Note Subject",
-	#                "new_value": "2017-05 May-09 - My Note Subject"
-	#              }
-	def entry_function_call(sg, logger, event, args):
-		# Now do stuff
-		pass
+        # script_name and script_key are defined by you whenever you create a SG script
+        # the entry_function_call refers to the function that performs the work of the event plugin
+        reg.registerCallback('script_name', 'script_key', entry_function_call, matchEvents, None)
+
+
+    # This gives you
+    #    shotgun handle = sg
+    #    a logger object... please use this instead of python print, especially if you respect your time and your fellow developers
+    #    an event object... this is the metadata that describes what's happening with the particular event.
+    #        some very good information comes from the event['meta'] object, below is the example event['meta'] data from the subject renamer plugin
+    #              {
+    #                "type": "attribute_change",
+    #                "attribute_name": "subject",
+    #                "entity_type": "Note",
+    #                "entity_id": 2,
+    #                "field_data_type": "text",
+    #                "old_value": "My Note Subject",
+    #                "new_value": "2017-05 May-09 - My Note Subject"
+    #              }
+    def entry_function_call(sg, logger, event, args):
+        # Now do stuff
+        pass
 
 ## 2. Note Subject Renaming
 ### Working with `New` Entity Events
