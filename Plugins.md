@@ -86,7 +86,7 @@ If the event framework is running as a daemon this will be logged to a file
 otherwise it will be logged to stdout.
 
 <a id="Robust"></a>
-##Building Robust plugins
+## Building Robust plugins
 
 The daemon runs queries against Shotgun but has built in functionality to retry find() commands should they fail, giving the daemon itself a certain degree of robustness.
 
