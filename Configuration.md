@@ -4,32 +4,31 @@ The following guide will help you configure shotgunEvents for your studio.
 
 Most of the configuration for shotgunEvents is controlled by the `shotgunEventDaemon.conf`
 file. In this file, you'll find several settings you can modify to match your
-needs. Most of them have defaults that will work fine for most studios, however
+needs. Most of them have defaults that will work fine for most studios, however,
 there are some settings that must be configured (specifically, your Shotgun
-server url, script name, and application key so the shotgunEventDaemon can 
-connect to your Shotgun server).
+server URL, script name, and application key so the shotgunEventDaemon can connect to your Shotgun server).
 
-**Windows note:** Windows users will need to change all the paths in the configuration file for Windows equivalents. We suggest to keep all paths, including logging, under one single location for the sake of simplicity. This documentation tends to refer to `C:\shotgun\shotgunEvents` when mentioning Windows paths.
+**Windows note:** Windows users will need to change all the paths in the configuration file for Windows equivalents. We suggest keeping all paths, including logging, under one single location for the sake of simplicity. This documentation tends to refer to `C:\shotgun\shotgunEvents` when mentioning Windows paths.
 
 <a id="Edit_shotgunEventDaemon_conf"></a>
 ## Edit shotgunEventDaemon.conf
 
 Once you have installed shotgunEvents, the next step is to open the 
-`shotgunEventDaemon.conf` file in a text editor and modify the settings to 
-match your studios needs. The defaults will be fine for most studios, however
+`shotgunEventDaemon.conf` file in a text editor and modify the settings to match your studio's needs. The defaults will be fine for most studios, however,
 there are some settings that have no defaults that will need to be provided by
 you before you can run the daemon. 
 
 The items your *must* provide are
 
-- your Shotgun server url
+- your Shotgun server URL
 - the Script name and Application key for connecting to Shotgun
 - the full path to your plugins for the shotgunEventDaemon to run
 
 Optionally, you can also specify an SMTP server and email-specific settings in
-order to setup email notification for errors. While this is optional, if you 
-choose to set this up, you must provide all of the configuration values in the
+order to setup email notification for errors. While this is optional, if you choose to set this up, you must provide all of the configuration values in the
 email section.
+
+There is also a section for an optional timing log which can help with troubleshooting if you ever encounter performance issues with your daemon. Enabling timing logging will populate its own separate log file with the timing information.
 
 <a id="Shotgun_Settings"></a>
 ### Shotgun Settings
@@ -71,8 +70,7 @@ the plugins folder you specified and we'll use that for testing things.
 <a id="Location_of_shotgunEventDaemon_conf"></a>
 ### Location of shotgunEventDaemon.conf
 
-By default, the daemon will look for the shotgunEventDaemon.conf file in the 
-same directory that shotgunEventDaemon.py is in, and in the `/etc` directory.
+By default, the daemon will look for the shotgunEventDaemon.conf file in the same directory that shotgunEventDaemon.py is in, and in the `/etc` directory.
 If you need to put the conf file in another directory, it's recommended you 
 create a symlink to it from the current directory.
 
@@ -91,9 +89,8 @@ shotgunEventDaemon has an option to run it as a foreground process. Now that
 we have done the minimum required setup, let's go ahead and test the daemon
 and see how things go.
 
-**Note:** The default values used here may require root access (for example, to write to 
-the /var/log directory). The examples provided use are run using `sudo` to 
-accomodate this.
+**Note:** The default values used here may require root access (for example, to write to the/var/log directory). The examples provided use are run using `sudo` to 
+accommodate this.
 
 ```
 $ sudo ./shotgunEventDaemon.py foreground
@@ -103,21 +100,16 @@ INFO:engine:Last event id (248429) from the Shotgun database.
 ```
 
 You should see the lines above when you start the script (some of the details
-may differ obviously). If you get any errors, the script will terminate since we 
-opted to run it in the foreground we'll see that happen. Some common errors are 
-displayed below if you get stuck.
+may differ obviously). If you get any errors, the script will terminate since we opted to run it in the foreground we'll see that happen. Some common errors are displayed below if you get stuck.
 
-The `logArgs.py` plugin simply takes the event that occured in Shotgun and 
-passes it to the logger. Not very exciting but it's a simple way to ensure that
+The `logArgs.py` plugin simply takes the event that occurred in Shotgun and passes it to the logger. Not very exciting but it's a simple way to ensure that
 the script is running and the plugin is working. If you're at a busy studio,
 you may have already noticed a rapid stream of messages flowing by. If not,
-login to your Shotgun server in your web browser and change some values or create 
-something. You should see log statements printed out to your terminal window 
-corresponding to the type of event you generated with your changes. 
+login to your Shotgun server in your web browser and change some values or create something. You should see log statements printed out to your terminal window corresponding to the type of event you generated with your changes. 
 
 NOTE: there are variables in the logArgs.py file that need to be filled in with appropriate values. '$DEMO_SCRIPT_NAMES$' and '$DEMO_API_KEY$' must be edited to contain the same values that were used in the shotgunEventDaemon.conf file in order for the logging to function correctly.
 
-If you don't see anything logged to the logfile, check your log-related settings 
+If you don't see anything logged to the log file, check your log-related settings 
 in shotgunEventDaemon.conf to ensure that the ``logging`` value is set to log 
 INFO level messages
 
@@ -146,8 +138,7 @@ $ sudo ./shotgunEventDaemon.py start
 ```
 
 You should see no output and control should have been returned to you in the
-terminal. We can make sure that things are running well in 2 ways. The first 
-would be to check the running processes and see if this is one of them.
+terminal. We can make sure that things are running well in 2 ways. The first would be to check the running processes and see if this is one of them.
 
 ```
 $ ps -aux | grep shotgunEventDaemon
@@ -156,9 +147,7 @@ root            4020   0.0  0.1  2443824   4876   ??  S     9:36AM   0:00.02 /us
 ```
 
 We can see by the second line returned that the daemon is running. The first
-line is matching the command we just ran. So we know it's running, but to ensure 
-that it's *working* and the plugins are doing what they're supposed to, we can 
-look at the log files and see if there's any output there.
+line is matching the command we just ran. So we know it's running, but to ensure that it's *working* and the plugins are doing what they're supposed to, we can look at the log files and see if there's any output there.
 
 ```
 $ sudo tail -f /var/log/shotgunEventDaemon/shotgunEventDaemon
@@ -179,7 +168,7 @@ to the terminal and look for output. You should see something like the following
 
 The exact details of your output will differ, but what you should see is that
 the plugin has done what it is supposed to do, that is, log the event to the
-logfile. Again, if you don't see anything logged to the logfile, check your
+logfile. Again, if you don't see anything logged to the log file, check your
 log-related settings in shotgunEventDaemon.conf to ensure that the ``logging``
 value is set to log INFO level messages and your logArgs plugin is also configured
 to show INFO level messages.
@@ -187,14 +176,13 @@ to show INFO level messages.
 <a id="A_Note_About_Logging"></a>
 ### A Note About Logging
 
-It should be noted that log rotation is a feature of the shotgun daemon. Log are
+It should be noted that log rotation is a feature of the shotgun daemon. Logs are
 rotated at midnight every night and ten daily files are kept per plugin.
 
 <a id="Common_Errors"></a>
 ## Common Errors
 
-The following are a few of the common errors that you can run into and how to 
-resolve them. If you get really stuck, feel free to contact the Shotgun Software
+The following are a few of the common errors that you can run into and how to resolve them. If you get really stuck, feel free to contact the Shotgun Software
 team (support@shotgunsoftware.com) and we'll help you out.
 
 **Invalid path: $PLUGIN_PATHS$**
@@ -203,7 +191,7 @@ You need to specify the path to your plugins in the shotgunEventDaemon.conf file
 
 **Permission denied: '/var/log/shotgunEventDaemon'**
 
-The daemon couldn't open the logfile for writing.
+The daemon couldn't open the log file for writing.
 
 You may need to run the daemon with `sudo` or as a user that has permissions to 
 write to the log file specified by the `logPath` and `logFile` settings in
@@ -212,11 +200,10 @@ which is usually owned by root.
 
 **ImportError: No module named shotgun_api3**
 
-The Shotgun API is not installed. Make sure it is either located in the current
-directory or it is in a directory in your `PYTHONPATH`.
+The Shotgun API is not installed. Make sure it is either located in the current directory or it is in a directory in your `PYTHONPATH`.
 
 If you have to run as sudo and you think you have the `PYTHONPATH` setup
-correctly, remember that sudo resets the envirnment variables. You can edit the
+correctly, remember that sudo resets the environment variables. You can edit the
 sudoers  file to preserve the `PYTHONPATH` or run sudo -e(?)
 
 <a id="List_of_Configuration_File_Settings"></a>
@@ -230,8 +217,7 @@ The following are general daemon operational settings.
 **pidFile**
 
 The pidFile is the location where the daemon will store its process id while it
-is running. If this file is removed while the daemon is running, it will shutdown 
-cleanly after the next pass through the event processing loop.
+is running. If this file is removed while the daemon is running, it will shut down cleanly after the next pass through the event processing loop.
 
 The directory must already exist and be writable. You can name the file whatever
 you like but we strongly recommend you use the default name as it matches with
@@ -243,15 +229,11 @@ pidFile: /var/log/shotgunEventDaemon.pid
 
 **eventIdFile**
 
-The eventIdFile points to the location where the daemon will store the id of the 
-last processed Shotgun event. This will allow the daemon to pick up where it left 
-off when it was last shutdown, thus it won't miss any events. If you want to 
-ignore any events since the last daemon shutdown, remove this file before
-starting up the daemon and the daemon will process only new events created after 
-startup. 
+The eventIdFile points to the location where the daemon will store the id of the last processed Shotgun event. This will allow the daemon to pick up where it left off when it was last shutdown, thus it won't miss any events. If you want to ignore any events since the last daemon shutdown, remove this file before
+starting up the daemon and the daemon will process only new events created after startup. 
 
 This file keeps track of the last event id for *each* plugin and stores this
-information in picked format.
+information in pickle format.
 
 ```
 eventIdFile: /var/log/shotgunEventDaemon.id
@@ -265,7 +247,7 @@ The logging mode can be set to one of two values:
 - **1** = one main file for the engine, one file per plugin
 
 When using a value of **1**, the log messages generated by the engine itself
-will be logged to the main logfile specified by the `logFile` config setting.
+will be logged to the main log file specified by the `logFile` config setting.
 Any messages logged by a plugin will be placed in a file named 
 `plugin.<plugin_name>`.
 
@@ -275,8 +257,7 @@ logMode: 1
 
 **logPath**
 
-The path where to put log files (both for the main engine and plugin log 
-files). The name of the main log file is controlled by the ``logFile`` 
+The path where to put log files (both for the main engine and plugin log files). The name of the main log file is controlled by the ``logFile`` 
 setting below.
 
 ```
@@ -285,7 +266,7 @@ logPath: /var/log/shotgunEventDaemon
 
 **Note:** The shotgunEventDaemon will have to have write permissions for this
 directory. In a typical setup, the daemon is set to run automatically when the
-machine starts up and is given root priveleges at that point.
+machine starts up and is given root privileges at that point.
 
 **logFile**
 
@@ -298,8 +279,7 @@ logFile: shotgunEventDaemon
 
 **logging**
 
-The threshold level for log messages sent to the log files. This value is the 
-default for the main dispatching engine and can be overriden on a per
+The threshold level for log messages sent to the log files. This value is the default for the main dispatching engine and can be overridden on a per
 plugin basis. This value is simply passed to the Python logging module. The 
 most common values are:
 - **10:** Debug
@@ -312,10 +292,24 @@ most common values are:
 logging: 20
 ```
 
+**timing_log**
+
+Enabling timing logging by setting this value to `on` will generate a separate log file with timing information which should make troubleshooting performance issues with your daemon simpler.
+
+The timing information provided for each callback invocation is as follows:
+
+- **event_id** The id of the event that triggered the callback
+- **created_at** The timestamp in ISO format when the event was created in Shotgun
+- **callback** The name of the invoked callback in `plugin.callback` format
+- **start** The timestamp in ISO format of the start of callback processing
+- **end** The timestamp in ISO format of the end of callback processing
+- **duration** The duration in `DD:HH:MM:SS.micro_second` format of the callback processing time
+- **error** If the callback failed or not. The value can be `False` or `True`.
+- **delay** The duration in `DD:HH:MM:SS.micro_second` format of the delay between the event creation and the start of processing by the callback.
+
 **conn_retry_sleep**
 
-If the connection to Shotgun fails, number of seconds to wait until the 
-connection is re-attempted. This allows for occasional network hiccups, 
+If the connection to Shotgun fails, this is the number of seconds to wait until the connection is re-attempted. This allows for occasional network hiccups, 
 server restarts, application maintenance, etc.
 
 ```
@@ -333,9 +327,7 @@ max_conn_retries = 5
 
 **fetch_interval**
 
-Number of seconds to wait before requesting new events after each batch of 
-events is done processing. This setting generally doesn't need to be 
-adjusted.
+The number of seconds to wait before requesting new events after each batch of events is done being processed. This setting generally doesn't need to be adjusted.
 
 ```
 fetch_interval = 5
@@ -348,14 +340,14 @@ The following are settings related to your Shotgun instance.
 
 **server**
 
-The url for the Shotgun server to connect to.
+The URL for the Shotgun server to connect to.
 
 ```
 server: $SHOTGUN_URL$
 ```
 
 **Note:** There is no default value here. You must replace the $SHOTGUN_URL$ token with 
-the url for your Shotgun server (ie. https://awesome.shotgunstudio.com)
+the URL for your Shotgun server (ie. https://awesome.shotgunstudio.com)
 
 **name**
 
@@ -393,8 +385,7 @@ use_session_uuid: True
 - Shotgun server v2.3+ is required for this feature.
 - Shotgun API v3.0.5+ is required for this feature.
 
-**Note:** The Shotgun UI will *only* show updates live for the browser session that 
-spawned the original event. Other browser windows with the same page open 
+**Note:** The Shotgun UI will *only* show updates live for the browser session that spawned the original event. Other browser windows with the same page open 
 will not see updates live.
 
 <a id="Plugin_Settings_details"></a>
@@ -402,8 +393,7 @@ will not see updates live.
 
 **paths**
 
-A comma delimited list of complete paths where the framework should look for 
-plugins to load. Do not use relative paths.
+A comma-delimited list of complete paths where the framework should look for plugins to load. Do not use relative paths.
 
 ```
 paths: $PLUGIN_PATHS$
@@ -428,7 +418,7 @@ All of these values must be provided for there to be email alerts sent out.
 
 The server that should be used for SMTP connections. The username and password
 values can be uncommented to supply credentials for the SMTP connection. If 
-your server does not use authentication, you shoult comment out the settings 
+your server does not use authentication, you should comment out the settings 
 for `username` and `password`
 
 ```
@@ -436,7 +426,7 @@ server: $SMTP_SERVER$
 ```
         
 **Note:** There is no default value here. You must replace the $SMTP_SERVER$
-token with the address of your smtp server (ie. `smtp.mystudio.com`). 
+token with the address of your SMTP server (ie. `smtp.mystudio.com`). 
 
 **username**
 
@@ -469,7 +459,7 @@ with a value (ie. `noreply@mystudio.com`).
 
 **to**
 
-A comma delimited list of email addresses to whom these alerts should be sent.
+A comma-delimited list of email addresses to whom these alerts should be sent.
 
 ```
 to: $TO_EMAILS$
