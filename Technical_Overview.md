@@ -31,6 +31,40 @@ Some notable departures from this pattern are used for events that aren't relate
 
 This list is not exhaustive but is a good place to start. If you wish to know more about the activity and event types on your Shotgun site, please consult a page of EventLogEntries where you can filter and search through like any other grid page of any other entity type.
 
+### Event Log Entries for Thumbnails
+When a new thumbnail is uploaded for an entity, an Event Log entry is created with ``` `Type` == `Shotgun_<Entity_Type>_Change` ``` (e.g. `Shotgun_Shot_Change`). 
+1. The ```‘is_transient’``` field value is set to true:
+```
+{ "type": "attribute_change","attribute_name": "image",
+ "entity_type": "Shot", "entity_id": 1286, "field_data_type": "image",
+ "old_value": null, "new_value": 11656, 
+ "is_transient": true 
+}
+```
+2. When the thumbnail becomes available, a new Event Log entry is created with the ```‘is_transient’``` field value now set to false:
+```
+{ "type": "attribute_change", "attribute_name": "image",
+ "entity_type": "Shot", "entity_id": 1286, "field_data_type": "image",
+ "old_value": null, "new_value": 11656,
+ "is_transient": false 
+}
+```
+3. If we update the thumbnail again, we get these new Event Log entries:
+```
+{ "type": "attribute_change", "attribute_name": "image",
+ "entity_type": "Shot", "entity_id": 1286, "field_data_type": "image", 
+ "old_value": 11656, "new_value": 11657, 
+ "is_transient": true 
+}
+{ "type": "attribute_change", "attribute_name": "image", 
+ "entity_type": "Shot", "entity_id": 1286, "field_data_type": "image", 
+ "old_value": null, "new_value": 11657, 
+ "is_transient": false 
+}
+```
+4. Notice the ```‘old_value’``` field is set to null when the attachment’s thumbnail is the placeholder thumbnail. 
+
+
 <a id="Plugin_Processing_Order"></a>
 ## Plugin Processing Order
 
