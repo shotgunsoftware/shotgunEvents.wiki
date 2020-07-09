@@ -119,6 +119,16 @@ drwxr-xr-x  9 kp  wheel   306 Sep  1 17:46 docs
 drwxr-xr-x  6 kp  wheel   204 Sep  1 17:46 src
 ```
 
+<a id="Installing Requirements"></a>
+### Installing Requirements
+
+A `requirements.txt` file is provided at the root of the repository. You should use this to install the required packages
+
+```
+$ pip install -r /path/to/requirements.txt
+```
+
+
 <a id="Windows_Specifics"></a>
 ### Windows specifics
 
