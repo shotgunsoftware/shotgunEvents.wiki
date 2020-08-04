@@ -14,7 +14,7 @@ any server will do.
 * Python v2.6, v2.7 or 3.7
 * [Shotgun Python API](https://github.com/shotgunsoftware/python-api)
   * Use v3.0.37 or higher for Python v2.6 or v2.7 and use v3.1.0 or more for Python 3.7.
-  * In either case, we strongly suggest using the most up to date Python API version and keeping this dependency updated over time.
+  * In either case, we strongly suggest using [the most up to date Python API version](https://github.com/shotgunsoftware/python-api/releases) and keeping this dependency updated over time.
 * Network access to your Shotgun server
 
 <a id="Installing_Shotgun_API"></a>
