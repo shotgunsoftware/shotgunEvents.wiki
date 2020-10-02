@@ -343,10 +343,10 @@ The following are settings related to your Shotgun instance.
 The URL for the Shotgun server to connect to.
 
 ```
-server: $SHOTGUN_URL$
+server: %(SG_ED_SITE_URL)s
 ```
 
-**Note:** There is no default value here. You must replace the $SHOTGUN_URL$ token with 
+**Note:** There is no default value here. Set the `SG_ED_SITE_URL` environment variable to 
 the URL for your Shotgun server (ie. https://awesome.shotgunstudio.com)
 
 **name**
@@ -354,22 +354,22 @@ the URL for your Shotgun server (ie. https://awesome.shotgunstudio.com)
 The Shotgun Script name the shotgunEventDaemon should connect with.
 
 ```
-name: $SHOTGUN_SCRIPT_NAME$
+name: %(SG_ED_SCRIPT_NAME)s
 ```
         
-**Note:** There is no default value here. You must replace the $SHOTGUN_SCRIPT_NAME$ 
-token with the Script name for your Shotgun server (ie. `shotgunEventDaemon`)
+**Note:** There is no default value here. Set the `SG_ED_SCRIPT_NAME` environment variable
+to the Script name for your Shotgun server (ie. `shotgunEventDaemon`)
 
 **key**
 
 The Shotgun Application Key for the Script name specified above.
 
 ```
-key: $SHOTGUN_API_KEY$
+key: %(SG_ED_API_KEY)s
 ```
         
-**Note:** There is no default value here. You must replace the $SHOTGUN_API_KEY$ 
-token with the Application Key for your Script name above (ie. 
+**Note:** There is no default value here. Set the `SG_ED_API_KEY` environment variable to
+the Application Key for your Script name above (ie. 
 `0123456789abcdef0123456789abcdef01234567`)
 
 **use_session_uuid**
@@ -396,11 +396,10 @@ will not see updates live.
 A comma-delimited list of complete paths where the framework should look for plugins to load. Do not use relative paths.
 
 ```
-paths: $PLUGIN_PATHS$
+paths: /usr/local/shotgun/plugins
 ```
 
-**Note:** There is no default value here. You must replace the $PLUGIN_PATHS$
-token with the location(s) of your plugin files (ie.
+**Note:** There is no default value here. You must set the value to the location(s) of your plugin files (ie.
 `/usr/local/shotgun/shotgunEvents/plugins` or `C:\shotgun\shotgunEvents\plugins` on Windows)
 
 <a id="Email_Settings"></a>
@@ -422,28 +421,30 @@ your server does not use authentication, you should comment out the settings
 for `username` and `password`
 
 ```
-server: $SMTP_SERVER$
+server: smtp.yourdomain.com
 ```
         
-**Note:** There is no default value here. You must replace the $SMTP_SERVER$
+**Note:** There is no default value here. You must replace the smtp.yourdomain.com
 token with the address of your SMTP server (ie. `smtp.mystudio.com`). 
 
 **username**
 
-If your SMTP server requires authentication, uncomment this line and replace the
-$SMTP_USERNAME$ token with the username required to connect to your SMTP server.
+If your SMTP server requires authentication, uncomment this line and make sure you
+have configured the `SG_ED_EMAIL_USERNAME` environment variable with the username
+required to connect to your SMTP server.
 
 ```
-username: $SMTP_USERNAME$
+username: %(SG_ED_EMAIL_USERNAME)s
 ```
 
 **password**
 
-If your SMTP server requires authentication, uncomment this line and replace the
-$SMTP_PASSWORD$ token with the password required to connect to your SMTP server.
+If your SMTP server requires authentication, uncomment this line and make sure you
+have configured the `SG_ED_EMAIL_PASSWORD` environment variable with the password
+required to connect to your SMTP server.
 
 ```
-password: $SMTP_PASSWORD$
+password: %(SG_ED_EMAIL_PASSWORD)s
 ```
 
 **from**
@@ -451,22 +452,22 @@ password: $SMTP_PASSWORD$
 The from address that should be used in emails.
 
 ```
-from: $FROM_EMAIL$
+from: support@yourdomain.com
 ```
 
-**Note:** There is no default value here. You must replace the $FROM_EMAIL$ token
-with a value (ie. `noreply@mystudio.com`).
+**Note:** There is no default value here. You must replace`support@yourdomain.com`
+with a valid value (ie. `noreply@mystudio.com`).
 
 **to**
 
 A comma-delimited list of email addresses to whom these alerts should be sent.
 
 ```
-to: $TO_EMAILS$
+to: you@yourdomain.com
 ```
 
-**Note:** There is no default value here. You must replace the $TO_EMAILS$ token
-with a value (ie. `shotgun_admin@mystudio.com`).
+**Note:** There is no default value here. You must replace `you@yourdomain.com`
+with a valid value (ie. `shotgun_admin@mystudio.com`).
 
 **subject**
 
