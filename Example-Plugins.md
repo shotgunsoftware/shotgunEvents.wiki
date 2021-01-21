@@ -1,4 +1,6 @@
-Here are some example plugins, for anyone looking to get started. You can copy/paste this code and it should run
+There is a [folder of example plugins](https://github.com/shotgunsoftware/shotgunEvents/tree/master/src/examplePlugins) in the source code. 
+
+This page includes a few more simple examples, for anyone looking to get started. You can copy/paste this code and it should run
 (Note: you'll have to update the `script_name`, and `script_key` values to something specific for your installation)
 
 First, here's a template upon which all SG event code should be written
