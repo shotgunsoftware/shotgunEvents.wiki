@@ -108,11 +108,15 @@ The framework is designed to have every plugin process every single event they a
 
 ### Backlogs due to gaps in the event log entry sequence
 
-Each event that occurs in Shotgun (field update, entity creation, entity retirement, etc.) has a unique ID number for its event log entry. Sometimes there are gaps in the ID number sequence. These gaps can occur for many reasons, one of them being a large database transaction that has not yet been completed.
+Each event that occurs in Shotgun (field update, entity creation, entity retirement, etc.) has a unique ID number for its event log entry. Sometimes there are gaps in the ID number sequence. These gaps can occur for many reasons:
 
-Every time there is a gap in the event log sequence the "missing" event IDs are put into a backlog for later processing. This allows for the event daemon to process the events from a long database transaction once it has finished.
+- A large database transaction that has not yet been completed.
+- A transaction has failed.
+- Event log entry ID numbers aren't guaranteed by the system to be sequential
 
-Sometimes the gap in the event log sequence will never be filled in, such as with a failed transaction or reverted page setting modifications. In this case, after a 5 minute timeout, the system will stop waiting for the event log entry ID number and will remove it from the backlog. When this happens you will see a "Timeout elapsed on backlog event id #" message. If the first time a gap in the event sequence is seen and it is already deemed to have exceeded the timeout, the message will appear as "Event # never happened - ignoring" and it won't be put in the backlog in the first place.
+Every time there is a gap in the event log sequence the "missing" event IDs are put into a backlog for later processing. This allows for the event daemon to process the events from that gap once it has been filled in.
+
+Sometimes the gap in the event log sequence will never be filled in, such as with a failed transaction or reverted page setting modifications. In this case, after a 5-minute timeout, the system will stop waiting for the event log entry ID number and will remove it from the backlog. When this happens you will see a "Timeout elapsed on backlog event id #" message. If the first time a gap in the event sequence is seen and it is already deemed to have exceeded the timeout, the message will appear as "Event # never happened - ignoring" and it won't be put in the backlog in the first place.
 
 ### Backlogs due to plugin errors
 
@@ -121,3 +125,14 @@ During normal operation, the framework is always tracking the last event that wa
 While your fixed plugin plays catch-up, the other plugins will be ignoring these events in order to make sure no single event is processed twice by the same plugins. This leads to the "Event X is too old. Last event processed is (Y)" message. This is a debug message and can be safely ignored.
 
 There is no formal way to sidestep this. The framework is designed to make sure every single plugin processes every event once and only once. However, If you are familiar with Python and its pickle data format, you can stop the daemon, open the .id file with a Python interpreter/interactive shell, decode its contents with the pickle modules and edit its contents to remove the stored id thus skipping the accrued backlog. This is unsupported and at your own risk. Please backup the `.id` file appropriately before you do this.
+
+### The Backlog Timeout
+
+These gaps and backlogs are why the `BACKLOG_TIMEOUT` exists. (currently not configurable except in the source code - TODO)
+
+The shorter the backlog timeout is, the more likely it could skip processing legitimate events from long-running processes that don't complete in time, but the less likely it is to stay stuck on a gap in event ids that ShotGrid will never fill in. On the other hand, the longer the backlog timeout is, the exact opposite behaviours will be observable: the daemon will stay stuck on legitimate gaps longer but will be less likely to skip events from long-running queries. It is a definite balancing act whose risks on either side of the equation can only be assessed in the context of your tools and use cases.
+
+### Takeaway
+
+Based on the above one should understand that guaranteed processing of events is not ensured by the system. Based on the use cases, if that is a requirement, you should probably look at Webhooks that weren't available over 10 years when this system was written.
+
