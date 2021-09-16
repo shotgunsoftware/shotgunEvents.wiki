@@ -1,6 +1,10 @@
-Shotgun creates an event log entry for every action that happens on your Shotgun site. You can see these events in your site, as well as through the Shotgun API. In addition to simply seeing your event history, you can write your own event listener scripts to poll the EventLog and act on certain events you care about. Your script can execute other internal scripts in your pipeline, use the Shotgun API to update data Shotgun, or both.
+Shotgun creates an event log entry for every action that happens on your Shotgun site. You can see these events in your site, as well as through the Shotgun API. In addition to simply seeing your event history, you can write your own event listener scripts to poll the EventLog and act on certain events you care about. Your script can execute other internal scripts in your pipeline, use the Shotgun API to update data Shotgun or both.
 
 The event trigger framework is a daemon process that runs on a server and monitors the Shotgun event stream. When events are found, the daemon hands the events out to a series of registered plugins. Each plugin can process the event as it wishes.
+
+## IMPORTANT NOTICE
+
+This system doesn't guarantee event delivery. Please read the section on [Event Backlogs](wiki/Technical_Overview#event-backlogs). If guaranteed event delivery is required, please consider using Webhooks which weren't a thing when this framework was written over 10 years ago.
 
 ## Contents
 
