@@ -35,7 +35,7 @@ There is also a section for an optional timing log which can help with troublesh
 
 Underneath the `[shotgun]` section, replace the default tokens with the correct
 values for `server`, `name`, and `key`. These should be the same values you'd
-provide to a standard API script connecting to Shotgun.
+provide to a standard [API script connecting to Shotgun](https://developer.shotgridsoftware.com/python-api/authentication.html#adding-script-users).
 
 Example
 
