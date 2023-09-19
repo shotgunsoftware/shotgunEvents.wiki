@@ -4,7 +4,7 @@ The event trigger framework is a daemon process that runs on a server and monito
 
 ## IMPORTANT NOTICE
 
-This system doesn't guarantee event delivery. Please read the section on [Event Backlogs](wiki/Technical_Overview#event-backlogs). If guaranteed event delivery is required, please consider using [Webhooks](https://developer.shotgridsoftware.com/3d448f5e/?title=Webhooks) which weren't a thing when this framework was written over 10 years ago.
+This system doesn't guarantee event delivery. Please read the section on [Event Backlogs](wiki/Technical_Overview#event-backlogs). If guaranteed event delivery is required, please consider using [Webhooks](https://help.autodesk.com/view/SGDEV/ENU/?contextId=WE_WEBOOK_GUIDE) which weren't a thing when this framework was written over 10 years ago.
 
 ## Contents
 
