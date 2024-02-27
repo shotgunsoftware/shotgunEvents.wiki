@@ -69,7 +69,7 @@ features.
 
 ```
 $ cd /usr/local/shotgun
-$ git clone git://github.com/shotgunsoftware/shotgunEvents.git
+$ git clone https://github.com/shotgunsoftware/shotgunEvents.git
 ```
 
 **Warning:** Always make sure you backup your configuration, plugins, and any modifications
