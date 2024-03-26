@@ -6,36 +6,36 @@ The following guide will help you setup shotgunEvents for your studio.
 ## System Requirements
 
 The daemon can run on any machine that has Python installed and has network
-access to your Shotgun server. It does **not** need to run on the Shotgun server
-itself. In fact, if you are using the hosted version of Shotgun, this isn't
-an option. However, you may run it on your Shotgun server if you like. Otherwise,
+access to your Flow Production Tracking server. It does **not** need to run on the Flow Production Tracking server
+itself. In fact, if you are using the hosted version of Flow Production Tracking, this isn't
+an option. However, you may run it on your Flow Production Tracking server if you like. Otherwise,
 any server will do.
 
-* Python v2.6, v2.7 or 3.7
-* [Shotgun Python API](https://github.com/shotgunsoftware/python-api)
+* Python > 3.7
+* [Python API](https://github.com/shotgunsoftware/python-api)
   * Use v3.0.37 or higher for Python v2.6 or v2.7 and use v3.1.0 or more for Python 3.7.
   * In either case, we strongly suggest using [the most up to date Python API version](https://github.com/shotgunsoftware/python-api/releases) and keeping this dependency updated over time.
-* Network access to your Shotgun server
+* Network access to your Flow Production Tracking server
 
 <a id="Installing_Shotgun_API"></a>
-## Installing the Shotgun API
+## Installing the Python API
 
 Assuming Python is already installed on your machine, you now need to install
-the Shotgun Python API so that the Shotgun Event Daemon can use it to connect to your
-Shotgun server. You can do this in a couple of ways:
+the Python API so that the Flow Production Tracking Event Daemon can use it to connect to your
+Flow Production Tracking server. You can do this in a couple of ways:
 
-- place it in the same directory as the Shotgun Event Daemon
+- place it in the same directory as the Flow Production Tracking Event Daemon
 - place it in one of the directories specified by the [`PYTHONPATH` environment 
   variable](http://docs.python.org/tutorial/modules.html).
 
-To test that the Shotgun API is installed correctly, from your terminal window:
+To test that the Python API is installed correctly, from your terminal window:
 
 ```
 $ python -c "import shotgun_api3"
 ```
 
 You should see no output. If you see something like the output below then you 
-need to make sure your `PYTHONPATH` is setup correctly or that the Shotgun API
+need to make sure your `PYTHONPATH` is setup correctly or that the Python API
 is located in the current directory.
 
 ```
@@ -49,8 +49,8 @@ ImportError: No module named shotgun_api3
 ## Installing shotgunEvents
 
 The location you choose to install shotgunEvents is really up to you. Again, as
-long as Python and the Shotgun API are installed on the machine, and it has
-network access to your Shotgun server, it can run from anywhere. However, it
+long as Python and the Python API are installed on the machine, and it has
+network access to your Flow Production Tracking server, it can run from anywhere. However, it
 makes sense to install it somehwere that is logical to your studio, something
 like `/usr/local/shotgun/shotgunEvents` seems logical so we'll use that as the
 example from here on out.
@@ -139,7 +139,7 @@ You will need one of the following on your Windows system:
 * Python with [PyWin32](http://sourceforge.net/projects/pywin32/) installed
 * [Active Python](http://www.activestate.com/activepython)
 
-Active Python ships with the PyWin32 module which is required for integrating the Shotgun Event Daemon with Windows' Service architecture.
+Active Python ships with the PyWin32 module which is required for integrating the Flow Production Tracking Event Daemon with Windows' Service architecture.
 
 You can then install the deamon as a service by running the following command (we are assuming that `C:\Python27_32\python.exe` is the path to your Python executable, adjust accrodingly):
 
