@@ -1,6 +1,6 @@
-Shotgun creates an event log entry for every action that happens on your Shotgun site. You can see these events in your site, as well as through the Shotgun API. In addition to simply seeing your event history, you can write your own event listener scripts to poll the EventLog and act on certain events you care about. Your script can execute other internal scripts in your pipeline, use the Shotgun API to update data Shotgun or both.
+Flow Production Tracking creates an event log entry for every action that happens on your Flow Production Tracking site. You can see these events in your site, as well as through the Flow Production Tracking API. In addition to simply seeing your event history, you can write your own event listener scripts to poll the EventLog and act on certain events you care about. Your script can execute other internal scripts in your pipeline, use the Flow Production Tracking API to update data Flow Production Tracking or both.
 
-The event trigger framework is a daemon process that runs on a server and monitors the Shotgun event stream. When events are found, the daemon hands the events out to a series of registered plugins. Each plugin can process the event as it wishes.
+The event trigger framework is a daemon process that runs on a server and monitors the Flow Production Tracking event stream. When events are found, the daemon hands the events out to a series of registered plugins. Each plugin can process the event as it wishes.
 
 ## IMPORTANT NOTICE
 
@@ -10,14 +10,14 @@ This system doesn't guarantee event delivery. Please read the section on [Event 
 
 * [Installation](wiki/Installation)
     * [System Requirements](wiki/Installation#wiki-System_Requirements)
-    * [Installing the Shotgun API](wiki/Installation#wiki-Installing_Shotgun_API)
+    * [Installing the API](wiki/Installation#wiki-Installing_Shotgun_API)
     * [Installing shotgunEvents](wiki/Installation#wiki-Installing_shotgunEvents)
         * [Cloning the source](wiki/Installation#wiki-Cloning_Source)
         * [Downloading the archive](wiki/Installation#wiki-Downloading_Archive)
     * [Windows Specifics](wiki/Installation#wiki-Windows_Specifics)
 * [Configuration](wiki/Configuration)
     * [Edit shotgunEventDaemon.conf](wiki/Configuration#wiki-Edit_shotgunEventDaemon_conf)
-        * [Shotgun Settings](wiki/Configuration#wiki-Shotgun_Settings)
+        * [Flow Production Tracking Settings](wiki/Configuration#wiki-Shotgun_Settings)
         * [Plugin Settings](wiki/Configuration#wiki-Plugin_Settings)
         * [Location of shotgunEventDaemon.conf](wiki/Configuration#wiki-Location_of_shotgunEventDaemon_conf)
     * [Testing the daemon](wiki/Configuration#wiki-Testing_the_Daemon)
@@ -26,7 +26,7 @@ This system doesn't guarantee event delivery. Please read the section on [Event 
     * [Common Errors](wiki/Configuration#wiki-Common_Errors)
     * [List of Configuration File Settings](wiki/Configuration#wiki-List_of_Configuration_File_Settings)
         * [Daemon Settings](wiki/Configuration#wiki-Daemon_Settings)
-        * [Shotgun Settings](wiki/Configuration#wiki-Shotgun_Settings)
+        * [Flow Production Tracking Settings](wiki/Configuration#wiki-Shotgun_Settings)
         * [Plugin Settings](wiki/Configuration#wiki-Plugin_Settings_details)
         * [Email Settings](wiki/Configuration#wiki-Email_Settings)
 * [Plugins](wiki/Plugins)
@@ -67,5 +67,5 @@ Here is some stuff that could be changed or added going forward:
   dependencies.
 - Pass all data to the callbacks using a context object for better future
   scalability.
-- Allow for late creation of the Shotgun connections on access by the callback.
+- Allow for late creation of the Flow Production Tracking connections on access by the callback.
 - Make config reading more robust.
