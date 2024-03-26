@@ -5,8 +5,8 @@ The following guide will help you configure shotgunEvents for your studio.
 Most of the configuration for shotgunEvents is controlled by the `shotgunEventDaemon.conf`
 file. In this file, you'll find several settings you can modify to match your
 needs. Most of them have defaults that will work fine for most studios, however,
-there are some settings that must be configured (specifically, your Shotgun
-server URL, script name, and application key so the shotgunEventDaemon can connect to your Shotgun server).
+there are some settings that must be configured (specifically, your Flow Production Tracking
+server URL, script name, and application key so the shotgunEventDaemon can connect to your Flow Production Tracking server).
 
 **Windows note:** Windows users will need to change all the paths in the configuration file for Windows equivalents. We suggest keeping all paths, including logging, under one single location for the sake of simplicity. This documentation tends to refer to `C:\shotgun\shotgunEvents` when mentioning Windows paths.
 
@@ -20,8 +20,8 @@ you before you can run the daemon.
 
 The items your *must* provide are
 
-- your Shotgun server URL
-- the Script name and Application key for connecting to Shotgun
+- your Flow Production Tracking server URL
+- the Script name and Application key for connecting to Flow Production Tracking
 - the full path to your plugins for the shotgunEventDaemon to run
 
 Optionally, you can also specify an SMTP server and email-specific settings in
@@ -31,11 +31,11 @@ email section.
 There is also a section for an optional timing log which can help with troubleshooting if you ever encounter performance issues with your daemon. Enabling timing logging will populate its own separate log file with the timing information.
 
 <a id="Shotgun_Settings"></a>
-### Shotgun Settings
+### Flow Production Tracking Settings
 
 Underneath the `[shotgun]` section, replace the default tokens with the correct
 values for `server`, `name`, and `key`. These should be the same values you'd
-provide to a standard [API script connecting to Shotgun](https://developer.shotgridsoftware.com/python-api/authentication.html#adding-script-users).
+provide to a standard [API script connecting to Flow Production Tracking](https://developer.shotgridsoftware.com/python-api/authentication.html#adding-script-users).
 
 Example
 
@@ -96,16 +96,16 @@ accommodate this.
 $ sudo ./shotgunEventDaemon.py foreground
 INFO:engine:Using Shotgun version 3.0.8
 INFO:engine:Loading plugin at /usr/local/shotgun/shotgunEvents/src/examplePlugins/logArgs.py
-INFO:engine:Last event id (248429) from the Shotgun database.
+INFO:engine:Last event id (248429) from the Flow Production Tracking database.
 ```
 
 You should see the lines above when you start the script (some of the details
 may differ obviously). If you get any errors, the script will terminate since we opted to run it in the foreground we'll see that happen. Some common errors are displayed below if you get stuck.
 
-The `logArgs.py` plugin simply takes the event that occurred in Shotgun and passes it to the logger. Not very exciting but it's a simple way to ensure that
+The `logArgs.py` plugin simply takes the event that occurred in Flow Production Tracking and passes it to the logger. Not very exciting but it's a simple way to ensure that
 the script is running and the plugin is working. If you're at a busy studio,
 you may have already noticed a rapid stream of messages flowing by. If not,
-login to your Shotgun server in your web browser and change some values or create something. You should see log statements printed out to your terminal window corresponding to the type of event you generated with your changes. 
+login to your Flow Production Tracking server in your web browser and change some values or create something. You should see log statements printed out to your terminal window corresponding to the type of event you generated with your changes. 
 
 NOTE: there are variables in the logArgs.py file that need to be filled in with appropriate values. '$DEMO_SCRIPT_NAMES$' and '$DEMO_API_KEY$' must be edited to contain the same values that were used in the shotgunEventDaemon.conf file in order for the logging to function correctly.
 
@@ -182,8 +182,7 @@ rotated at midnight every night and ten daily files are kept per plugin.
 <a id="Common_Errors"></a>
 ## Common Errors
 
-The following are a few of the common errors that you can run into and how to resolve them. If you get really stuck, feel free to contact the Shotgun Software
-team (support@shotgunsoftware.com) and we'll help you out.
+The following are a few of the common errors that you can run into and how to resolve them. If you get really stuck, feel free to contact the Flow Production Tracking team and we'll help you out.
 
 **Invalid path: $PLUGIN_PATHS$**
 
@@ -200,7 +199,7 @@ which is usually owned by root.
 
 **ImportError: No module named shotgun_api3**
 
-The Shotgun API is not installed. Make sure it is either located in the current directory or it is in a directory in your `PYTHONPATH`.
+The Python API is not installed. Make sure it is either located in the current directory or it is in a directory in your `PYTHONPATH`.
 
 If you have to run as sudo and you think you have the `PYTHONPATH` setup
 correctly, remember that sudo resets the environment variables. You can edit the
@@ -229,7 +228,7 @@ pidFile: /var/log/shotgunEventDaemon.pid
 
 **eventIdFile**
 
-The eventIdFile points to the location where the daemon will store the id of the last processed Shotgun event. This will allow the daemon to pick up where it left off when it was last shutdown, thus it won't miss any events. If you want to ignore any events since the last daemon shutdown, remove this file before
+The eventIdFile points to the location where the daemon will store the id of the last processed Flow Production Tracking event. This will allow the daemon to pick up where it left off when it was last shutdown, thus it won't miss any events. If you want to ignore any events since the last daemon shutdown, remove this file before
 starting up the daemon and the daemon will process only new events created after startup. 
 
 This file keeps track of the last event id for *each* plugin and stores this
@@ -299,7 +298,7 @@ Enabling timing logging by setting this value to `on` will generate a separate l
 The timing information provided for each callback invocation is as follows:
 
 - **event_id** The id of the event that triggered the callback
-- **created_at** The timestamp in ISO format when the event was created in Shotgun
+- **created_at** The timestamp in ISO format when the event was created in Flow Production Tracking
 - **callback** The name of the invoked callback in `plugin.callback` format
 - **start** The timestamp in ISO format of the start of callback processing
 - **end** The timestamp in ISO format of the end of callback processing
@@ -309,7 +308,7 @@ The timing information provided for each callback invocation is as follows:
 
 **conn_retry_sleep**
 
-If the connection to Shotgun fails, this is the number of seconds to wait until the connection is re-attempted. This allows for occasional network hiccups, 
+If the connection to Flow Production Tracking fails, this is the number of seconds to wait until the connection is re-attempted. This allows for occasional network hiccups, 
 server restarts, application maintenance, etc.
 
 ```
@@ -334,35 +333,35 @@ fetch_interval = 5
 ```
 
 <a id="Shotgun_Settings"></a>
-### Shotgun Settings
+### Flow Production Tracking Settings
 
-The following are settings related to your Shotgun instance.
+The following are settings related to your Flow Production Tracking instance.
 
 **server**
 
-The URL for the Shotgun server to connect to.
+The URL for the Flow Production Tracking server to connect to.
 
 ```
 server: %(SG_ED_SITE_URL)s
 ```
 
 **Note:** There is no default value here. Set the `SG_ED_SITE_URL` environment variable to 
-the URL for your Shotgun server (ie. https://awesome.shotgunstudio.com)
+the URL for your Flow Production Tracking server (ie. https://awesome.shotgunstudio.com)
 
 **name**
 
-The Shotgun Script name the shotgunEventDaemon should connect with.
+The Flow Production Tracking Script name the shotgunEventDaemon should connect with.
 
 ```
 name: %(SG_ED_SCRIPT_NAME)s
 ```
         
 **Note:** There is no default value here. Set the `SG_ED_SCRIPT_NAME` environment variable
-to the Script name for your Shotgun server (ie. `shotgunEventDaemon`)
+to the Script name for your Flow Production Tracking server (ie. `shotgunEventDaemon`)
 
 **key**
 
-The Shotgun Application Key for the Script name specified above.
+The Flow Production Tracking Application Key for the Script name specified above.
 
 ```
 key: %(SG_ED_API_KEY)s
@@ -374,8 +373,8 @@ the Application Key for your Script name above (ie.
 
 **use_session_uuid**
 
-Sets the session_uuid from every event in the Shotgun instance to propagate in
-any events generated by plugins. This will allow the Shotgun UI to display
+Sets the session_uuid from every event in the Flow Production Tracking instance to propagate in
+any events generated by plugins. This will allow the Flow Production Tracking UI to display
 updates that occur as a result of a plugin.
 
 ```
@@ -385,7 +384,7 @@ use_session_uuid: True
 - Shotgun server v2.3+ is required for this feature.
 - Shotgun API v3.0.5+ is required for this feature.
 
-**Note:** The Shotgun UI will *only* show updates live for the browser session that spawned the original event. Other browser windows with the same page open 
+**Note:** The Flow Production Tracking UI will *only* show updates live for the browser session that spawned the original event. Other browser windows with the same page open 
 will not see updates live.
 
 <a id="Plugin_Settings_details"></a>
@@ -472,7 +471,7 @@ with a valid value (ie. `shotgun_admin@mystudio.com`).
 **subject**
 
 An email subject prefix that can be used by mail clients to help sort out
-alerts sent by the Shotgun event framework.
+alerts sent by the Flow Production Tracking event framework.
 
 ```
 subject: [SG]
