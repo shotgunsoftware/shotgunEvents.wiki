@@ -29,7 +29,7 @@ Some notable departures from this pattern are used for events that aren't relate
     Toolkit_Folders_Create
     Toolkit_Folders_Delete    
 
-This list is not exhaustive but is a good place to start. If you wish to know more about the activity and event types on your Shotgun site, please consult a page of EventLogEntries where you can filter and search through like any other grid page of any other entity type.
+This list is not exhaustive but is a good place to start. If you wish to know more about the activity and event types on your Flow Production Tracking site, please consult a page of EventLogEntries where you can filter and search through like any other grid page of any other entity type.
 
 ### Event Log Entries for Thumbnails
 When a new thumbnail is uploaded for an entity, an Event Log entry is created with ``` `Type` == `Shotgun_<Entity_Type>_Change` ``` (e.g. `Shotgun_Shot_Change`). 
@@ -108,7 +108,7 @@ The framework is designed to have every plugin process every single event they a
 
 ### Backlogs due to gaps in the event log entry sequence
 
-Each event that occurs in Shotgun (field update, entity creation, entity retirement, etc.) has a unique ID number for its event log entry. Sometimes there are gaps in the ID number sequence. These gaps can occur for many reasons:
+Each event that occurs in Flow Production Tracking (field update, entity creation, entity retirement, etc.) has a unique ID number for its event log entry. Sometimes there are gaps in the ID number sequence. These gaps can occur for many reasons:
 
 - A large database transaction that has not yet been completed.
 - A transaction has failed.
