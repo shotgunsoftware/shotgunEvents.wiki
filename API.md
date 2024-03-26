@@ -66,16 +66,16 @@ reg.setEmails('user1@domain.com', 'user2@domain.com')
 
 Register a callback into the engine for this plugin.
 
-* `sgScriptName`: The name of the script taken from the Shotgun scripts page.
-* `sgScriptKey`: The application key for the script taken from a Shotgun script page.
+* `sgScriptName`: The name of the script taken from the Flow Production Tracking scripts page.
+* `sgScriptKey`: The application key for the script taken from a Flow Production Tracking script page.
 * `callback`: A function or an object with a `__call__` method. See [`exampleCallback`](#wiki-exampleCallback).
 * `matchEvents`: A filter of events you want to have passed to your callback.
 * `args`: Any object you want the framework to pass back into your callback.
 * `stopOnError`: Boolean, should an exception in this callback halt processing of events by all callbacks in this plugin. Default is `True`.
 
-The `sgScriptName` is used to identify the plugin to Shotgun. Any name can be shared across any number of callbacks or be unique for a single callback.
+The `sgScriptName` is used to identify the plugin to Flow Production Tracking. Any name can be shared across any number of callbacks or be unique for a single callback.
 
-The `sgScriptKey` is used to identify the plugin to Shotgun and should be the appropriate key for the specified `sgScriptName`.
+The `sgScriptKey` is used to identify the plugin to Flow Production Tracking and should be the appropriate key for the specified `sgScriptName`.
 
 The specified callback object will be invoked when an event that matches your filter needs processing. Although any callable should be able to run, using a class here is not suggested. Use of a function or an instance with a `__call__` method is more appropriate.
 
@@ -150,9 +150,9 @@ Any plugin entry point registered by [`Registrar.registerCallback`](#wiki-regist
 <a id="exampleCallback"></a>
 #### exampleCallback(sg, logger, event, args)
 
-* `sg`: A Shotgun connection instance.
+* `sg`: A Flow Production Tracking connection instance.
 * `logger`: A Python logging.Logger object preconfigured for you.
-* `event`: A Shotgun event to process.
+* `event`: A Flow Production Tracking event to process.
 * `args`: The args argument specified at callback registration time.
 
 **Note:** Implementing a callback as a `__call__` method on an object instance is possible but left as an exercise for the user.
