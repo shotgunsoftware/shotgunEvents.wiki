@@ -5,7 +5,7 @@ A plugin file is any *.py* file in a plugin path as specified in the config file
 There are some example plugins provided in the `src/examplePlugins` folder in your
 download of the code. These provide simple examples of how to build your own plugins
 to look for specific events generated, and act on them, changing other values on your
-Shotgun instance.
+Flow Production Tracking instance.
 
 You do not need to restart the daemon each time you make updates to a plugin, the
 daemon will detect that the plugin has been updated and reload it automatically. 
@@ -19,7 +19,7 @@ to process events starting from where that plugin left off. Assuming all is well
 again, the daemon will catch the plugin up to the current event and then continue
 to process events with all plugins as normal.
   
-A Shotgun event processing plugin has two main parts: a callback registration
+A Flow Production Tracking event processing plugin has two main parts: a callback registration
 function and any number of callbacks.
 
 <a id="registerCallbacks_function"></a>
@@ -41,7 +41,7 @@ This function should take one argument which is a [`Registrar`](API#wiki-Registr
 The [`Registrar`](API#wiki-Registrar) has one critically important method:
 [`Registrar.registerCallback`](API#wiki-registerCallback).
 
-For each of your functions that should process Shotgun events, call
+For each of your functions that should process Flow Production Tracking events, call
 [`Registrar.registerCallback`](API#wiki-registerCallback) once with the appropriate arguments.
 
 You can register as many functions as you wish and not all functions in the file
@@ -52,11 +52,11 @@ need to be registered as event processing callbacks.
 
 A callback that will be registered with the system must take four arguments:
 
-- A Shotgun connection instance if you need to query Shotgun for additional
+- A Flow Production Tracking connection instance if you need to query Flow Production Tracking for additional
   information.
 - A Python Logger object that should be used for reporting. Error and Critical
   messages will be sent via email to any configured user.
-- The Shotgun event to be processed.
+- The Flow Production Tracking event to be processed.
 - The `args` value passed in at callback registration time. (See [`Registrar.registerCallback`](API#wiki-registerCallback))
 
 **Warning:** You can do whatever you want in a plugin but if any exception raises back to the framework, the plugin within which the offending callback lives (and all contained callbacks) will be deactivated until the file on disk is changed (read: fixed).
@@ -88,13 +88,13 @@ otherwise it will be logged to stdout.
 <a id="Robust"></a>
 ## Building Robust plugins
 
-The daemon runs queries against Shotgun but has built in functionality to retry find() commands should they fail, giving the daemon itself a certain degree of robustness.
+The daemon runs queries against Flow Production Tracking but has built in functionality to retry find() commands should they fail, giving the daemon itself a certain degree of robustness.
 
 https://github.com/shotgunsoftware/shotgunEvents/blob/master/src/shotgunEventDaemon.py#L456
 
-If a plugin needs network resources (be that Shotgun or some other resource), it needs to provide its own retry mechanisms / robustness. In the case of Shotgun access you could riff off what's in the daemon and make a helper function or class that could provide that functionality to your plugins.
+If a plugin needs network resources (be that Flow Production Tracking or some other resource), it needs to provide its own retry mechanisms / robustness. In the case of Flow Production Tracking access you could riff off what's in the daemon and make a helper function or class that could provide that functionality to your plugins.
 
-The Shotgun Python API does already do some level of retrying on network issues but should you hit a Shotgun maintenance window that can run a few minutes, or be unlucky enough to hit a network blip, that might not be enough.
+The Python API does already do some level of retrying on network issues but should you hit a Flow Production Tracking maintenance window that can run a few minutes, or be unlucky enough to hit a network blip, that might not be enough.
 
 https://github.com/shotgunsoftware/python-api/blob/master/shotgun_api3/shotgun.py#L1554
 
