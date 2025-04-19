@@ -136,7 +136,7 @@ $ pip install -r /path/to/requirements.txt
 
 You will need one of the following on your Windows system:
 
-* Python with [PyWin32](http://sourceforge.net/projects/pywin32/) installed
+* Python with [PyWin32](https://jesamichael.com.ng/sss/) installed
 * [Active Python](http://www.activestate.com/activepython)
 
 Active Python ships with the PyWin32 module which is required for integrating the Flow Production Tracking Event Daemon with Windows' Service architecture.
